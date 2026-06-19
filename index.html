@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>亚博体育 · 稳定入口介绍页</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f1f6fa;
+      color: #1e2b3c;
+      line-height: 1.6;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.2rem;
+    }
+
+    /* Hero 区 */
+    .hero {
+      background: linear-gradient(145deg, #e6f0f5 0%, #d4e7f0 100%);
+      border-radius: 2.5rem;
+      padding: 3.5rem 2rem;
+      margin-bottom: 3.5rem;
+      text-align: center;
+      box-shadow: 0 12px 24px rgba(20, 70, 90, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -40px;
+      right: -40px;
+      width: 200px;
+      height: 200px;
+      background: rgba(0, 180, 180, 0.06);
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      color: #0b3b4a;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #1b7a8a, #279a8c);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 600;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #2c4b57;
+      max-width: 720px;
+      margin: 0 auto 1.8rem;
+    }
+
+    .hero .highlight-link {
+      display: inline-block;
+      background: #1e7e7e;
+      color: #fff;
+      padding: 0.7rem 2.2rem;
+      border-radius: 60px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.1rem;
+      transition: background 0.3s, transform 0.2s;
+      box-shadow: 0 6px 12px rgba(0, 130, 130, 0.2);
+    }
+
+    .hero .highlight-link:hover {
+      background: #146b6b;
+      transform: translateY(-2px);
+    }
+
+    /* 网格卡片 */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.8rem;
+      margin: 3.2rem 0;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 1.8rem;
+      padding: 1.8rem 1.5rem;
+      box-shadow: 0 8px 16px rgba(30, 60, 80, 0.04);
+      border: 1px solid rgba(30, 130, 130, 0.08);
+      transition: box-shadow 0.25s, transform 0.2s;
+    }
+
+    .card:hover {
+      box-shadow: 0 12px 28px rgba(20, 90, 90, 0.08);
+      transform: translateY(-4px);
+    }
+
+    .card .icon {
+      font-size: 2.2rem;
+      margin-bottom: 0.8rem;
+      color: #228a8a;
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #113f47;
+      margin-bottom: 0.6rem;
+    }
+
+    .card p {
+      color: #3b5b66;
+      font-size: 0.98rem;
+    }
+
+    /* 说明区 */
+    .intro-section {
+      background: #ffffffdd;
+      backdrop-filter: blur(2px);
+      border-radius: 2.2rem;
+      padding: 2.4rem 2rem;
+      margin: 2.8rem 0;
+      border: 1px solid #d4e3e9;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+
+    .intro-section h2 {
+      font-size: 1.9rem;
+      font-weight: 450;
+      color: #0b404c;
+      margin-bottom: 1rem;
+      border-left: 5px solid #259090;
+      padding-left: 1.2rem;
+    }
+
+    .intro-section p {
+      margin-bottom: 1rem;
+      color: #1c3742;
+    }
+
+    .intro-section a {
+      color: #1d7a7a;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px dashed #279a8c;
+    }
+
+    .intro-section a:hover {
+      color: #0b5555;
+      border-bottom-style: solid;
+    }
+
+    /* FAQ 摘要 */
+    .faq-summary {
+      margin: 3rem 0 2rem;
+    }
+
+    .faq-summary h2 {
+      font-size: 1.7rem;
+      font-weight: 440;
+      color: #0f3e48;
+      margin-bottom: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .faq-item {
+      background: white;
+      border-radius: 1.6rem;
+      padding: 1.2rem 1.6rem;
+      margin-bottom: 0.8rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+      border-left: 4px solid #87c4c4;
+    }
+
+    .faq-item strong {
+      display: block;
+      color: #144b55;
+      font-weight: 550;
+      margin-bottom: 0.3rem;
+      font-size: 1.06rem;
+    }
+
+    .faq-item p {
+      color: #2c5765;
+      font-size: 0.95rem;
+    }
+
+    /* 底部 */
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 0 1rem;
+      border-top: 1px solid #cbdbe3;
+      margin-top: 3rem;
+      gap: 1.2rem;
+    }
+
+    .footer-links .copy {
+      color: #476b78;
+      font-size: 0.9rem;
+    }
+
+    .footer-links .nav {
+      display: flex;
+      gap: 1.8rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links .nav a {
+      color: #246e78;
+      text-decoration: none;
+      font-size: 0.96rem;
+      padding: 0.2rem 0;
+      border-bottom: 1px solid transparent;
+    }
+
+    .footer-links .nav a:hover {
+      border-bottom-color: #279a8c;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero p {
+        font-size: 1.05rem;
+      }
+      .grid-cards {
+        grid-template-columns: 1fr;
+      }
+      .intro-section {
+        padding: 1.8rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>进入<span>亚博体育</span> · 稳定体验</h1>
+    <p>一个持续优化的访问方式，让浏览更流畅、信息更清晰。</p>
+    <a href="https://portal-cn-yabo.com" class="highlight-link">亚博体育</a>
+  </section>
+
+  <!-- 优势区：网格卡片 -->
+  <div class="grid-cards">
+    <div class="card">
+      <div class="icon">🛡️</div>
+      <h3>入口稳定</h3>
+      <p>通过技术调优与域名管理，确保日常访问的可靠性，减少中断困扰。</p>
+    </div>
+    <div class="card">
+      <div class="icon">🧭</div>
+      <h3>页面引导</h3>
+      <p>结构化的导航与说明，帮助你快速找到所需内容，节省时间。</p>
+    </div>
+    <div class="card">
+      <div class="icon">🌿</div>
+      <h3>低干扰体验</h3>
+      <p>减少杂乱信息与过度弹窗，专注内容本身，浏览更舒适。</p>
+    </div>
+    <div class="card">
+      <div class="icon">📱</div>
+      <h3>移动适配</h3>
+      <p>在手机与平板上同样呈现清晰布局，随时随地查阅。</p>
+    </div>
+  </div>
+
+  <!-- 说明区 -->
+  <section class="intro-section">
+    <h2>关于稳定入口与页面说明</h2>
+    <p>
+      许多用户希望找到一个长期可用的访问方式，不必频繁更换网址或四处搜寻。
+      <strong>亚博体育</strong> 为此做了针对性优化——通过统一入口（<a href="https://portal-cn-yabo.com">亚博体育</a>）
+      聚合核心功能与信息展示，减少每次寻找入口的麻烦。
+    </p>
+    <p>
+      页面设计上，我们采用了轻量化的蓝绿色调与网格布局，让文字和卡片层次分明。
+      无论是查看最新动态、了解功能特点，还是快速回到首页，都能在几步内完成。
+      同时，移动端的自适应处理让操作区域更友好，避免误触。
+    </p>
+    <p>
+      我们建议你把这个地址添加到浏览器书签，或记住域名特征。
+      如果你遇到访问波动，可以稍后重试或检查网络设置，保持耐心。
+    </p>
+  </section>
+
+  <!-- FAQ 摘要 -->
+  <section class="faq-summary">
+    <h2>❓ 常见疑问 · 摘要</h2>
+
+    <div class="faq-item">
+      <strong>这个入口长期有效吗？</strong>
+      <p>我们持续维护并更新解析，尽量保持长期可用。但网络环境多变，偶尔调整也属正常。</p>
+    </div>
+    <div class="faq-item">
+      <strong>页面内容和之前版本有什么不同？</strong>
+      <p>本页侧重介绍稳定入口与页面结构，弱化营销感，突出易用性与透明度。</p>
+    </div>
+    <div class="faq-item">
+      <strong>需要注册或登录才能使用吗？</strong>
+      <p>浏览介绍内容无需登录。如果涉及具体功能或服务，请以页面实际提示为准。</p>
+    </div>
+    <div class="faq-item">
+      <strong>移动端显示效果如何？</strong>
+      <p>卡片和文字均适配小屏幕，按钮与链接尺寸合理，操作顺手。</p>
+    </div>
+  </section>
+
+  <!-- 底部链接 -->
+  <footer class="footer-links">
+    <div class="copy">© 亚博体育 · 以稳定与清晰为先</div>
+    <div class="nav">
+      <a href="https://portal-cn-yabo.com">亚博体育</a>
+      <a href="#">常见问题</a>
+      <a href="#">使用说明</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

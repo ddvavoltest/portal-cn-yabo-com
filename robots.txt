@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ddvavoltest.github.io/portal-cn-yabo-com/sitemap.xml
